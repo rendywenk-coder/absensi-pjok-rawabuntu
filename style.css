@@ -1,0 +1,108 @@
+/* * -------------------------------------------------------
+ * ABSENSI PJOK THEME - AURORA GLASSMORPHISM
+ * Created by: Rendi Rahadian, S.Pd
+ * Copyright (c) 2025. Dilindungi Undang-Undang.
+ * -------------------------------------------------------
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+body {
+    font-family: 'Poppins', sans-serif; margin: 0; padding: 20px; min-height: 100vh; box-sizing: border-box;
+    background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+    background-size: 400% 400%; animation: gradientBG 15s ease infinite; color: #444;
+}
+@keyframes gradientBG { 0% {background-position:0% 50%} 50% {background-position:100% 50%} 100% {background-position:0% 50%} }
+
+.container { max-width: 800px; margin: 0 auto; }
+.card {
+    background: rgba(255,255,255,0.95); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.8); padding: 25px; border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1); margin-bottom: 25px; overflow: hidden;
+}
+
+/* LOGO */
+.logo-login { 
+    width: 120px !important; height: 120px !important; object-fit: contain; display: block; 
+    margin: 0 auto 20px auto; background: white; border-radius: 50%; padding: 8px; 
+    border: 4px solid #e73c7e; box-shadow: 0 5px 15px rgba(231,60,126,0.3); 
+}
+.logo-header { width: 50px !important; height: 50px !important; object-fit: contain; border-radius: 50%; border: 2px solid #e73c7e; background: white; padding: 2px; }
+
+/* LOGIN & FOOTER */
+#login-page { display: flex; justify-content: center; align-items: center; min-height: 90vh; width: 100%; }
+#login-page .card { width: 100%; max-width: 380px; text-align: center; display: flex; flex-direction: column; }
+.footer-credit { margin-top: 30px; padding-top: 15px; border-top: 1px dashed #ddd; font-size: 0.75rem; color: #666; width: 100%; text-align: center; display: block; }
+
+/* KONTROL TANGGAL */
+.date-control-panel {
+    display: flex; justify-content: center; gap: 15px; margin-bottom: 25px;
+    background: #f8f9fa; padding: 15px; border-radius: 15px; border: 1px solid #e9ecef;
+}
+.control-item { text-align: center; }
+.control-item label { font-size: 0.7rem; color: #666; margin-bottom: 5px; display: block; text-transform: uppercase; font-weight: bold; }
+input[type="date"], #display-kelas {
+    width: auto; min-width: 140px; padding: 8px 15px; border: 2px solid #e73c7e; border-radius: 50px;
+    background: white; color: #e73c7e; font-weight: bold; text-align: center; font-family: 'Poppins', sans-serif; cursor: pointer; outline: none; font-size: 0.9rem;
+}
+#display-kelas { border-color: #23d5ab; color: #0c5460; background: #e0f7fa; cursor: default; }
+
+/* INPUT FORM */
+.form-group { margin-bottom: 20px; text-align: left; }
+label { display: block; margin-bottom: 8px; font-weight: 600; font-size: 0.9rem; }
+input[type="text"], input[type="password"], select { 
+    width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 10px; background: rgba(255,255,255,0.9); box-sizing: border-box; font-family: 'Poppins', sans-serif; font-size: 1rem;
+}
+
+/* TOMBOL KELAS */
+.kelas-section { margin-bottom: 10px; }
+.kelas-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(60px, 1fr)); gap: 8px; margin-top: 5px; }
+.btn-kelas { background: white; border: 1px solid #ccc; color: #555; padding: 10px 0; border-radius: 8px; cursor: pointer; transition: all 0.2s; font-size: 0.9rem; }
+.btn-kelas:hover { background: #fff0f5; border-color: #e73c7e; }
+.btn-kelas.active { background: #e73c7e; color: white; border-color: #e73c7e; font-weight: bold; box-shadow: 0 4px 10px rgba(231,60,126,0.3); transform: scale(0.95); }
+
+/* TOMBOL STATUS (H/S/I/A) */
+.status-buttons { display: flex; justify-content: center; gap: 8px; }
+.btn-circle {
+    width: 35px; height: 35px; border-radius: 50%; border: 1px solid #ddd;
+    background: #f8f9fa; color: #aaa; font-weight: bold; font-size: 0.85rem;
+    cursor: pointer; transition: all 0.2s; display: flex; align-items: center; justify-content: center;
+}
+.btn-circle.h-active { background: #28a745; color: white; border-color: #28a745; box-shadow: 0 3px 8px rgba(40,167,69,0.4); }
+.btn-circle.s-active { background: #ffc107; color: black; border-color: #ffc107; box-shadow: 0 3px 8px rgba(255,193,7,0.4); }
+.btn-circle.i-active { background: #17a2b8; color: white; border-color: #17a2b8; box-shadow: 0 3px 8px rgba(23,162,184,0.4); }
+.btn-circle.a-active { background: #dc3545; color: white; border-color: #dc3545; box-shadow: 0 3px 8px rgba(220,53,69,0.4); }
+
+/* TOMBOL UMUM */
+button.btn-primary, button.btn-success, button.btn-danger {
+    border: none; border-radius: 10px; padding: 12px 20px; font-weight: 600; color: white; cursor: pointer; width: 100%; margin-top: 15px; font-size: 1rem;
+}
+.btn-primary { background: linear-gradient(to right, #667eea, #764ba2); }
+.btn-success { background: linear-gradient(to right, #11998e, #38ef7d); }
+.btn-danger  { background: linear-gradient(to right, #ff416c, #ff4b2b); width: auto; font-size: 0.8rem; padding: 6px 15px; margin: 0; }
+.btn-logout-box { width: auto !important; padding: 8px 15px; margin-top: 0; border-radius: 12px; font-size: 0.85rem; background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%); color: #c0392b; border: 1px solid rgba(255,255,255,0.5); cursor: pointer; }
+
+/* HEADER & TABLE */
+.app-header-container { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 2px solid rgba(0,0,0,0.05); }
+.header-titles h1 { margin: 0; font-size: 1.4rem; }
+.header-titles h3 { margin: 0; font-size: 0.9rem; font-weight: normal; }
+.tabs { display: flex; gap: 10px; margin-bottom: 20px; }
+.tab-btn { background: rgba(255,255,255,0.5); color: #333; flex: 1; border: none; padding: 10px; border-radius: 10px; cursor: pointer; font-weight: 600; }
+.tab-btn.active { background: white; color: #e73c7e; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+table { width: 100%; border-collapse: collapse; margin-top: 15px; background: white; border-radius: 10px; overflow: hidden; font-size: 0.9rem; }
+th, td { padding: 12px 10px; text-align: center; border-bottom: 1px solid #eee; }
+td:first-child { text-align: left; padding-left: 15px; font-weight: 500; }
+th { background: #f8f9fa; font-weight: 600; color: #555; text-transform: uppercase; font-size: 0.8rem; }
+
+/* RESPONSIF HP */
+@media (max-width: 600px) {
+    body { padding: 10px; }
+    .card { padding: 15px; }
+    .date-control-panel { flex-direction: column; gap: 10px; }
+    .control-item { width: 100%; }
+    input[type="date"], #display-kelas { width: 100%; min-width: 0; box-sizing: border-box; }
+    .header-titles h1 { font-size: 1.1rem; }
+    .header-titles h3 { font-size: 0.8rem; }
+    .logo-header { width: 40px !important; height: 40px !important; }
+    .table-responsive { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+}

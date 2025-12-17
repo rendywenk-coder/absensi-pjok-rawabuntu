@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Absensi PJOK SDN Rawabuntu 03</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+</head>
+<body>
+
+    <div id="login-page" class="container">
+        <div class="card">
+            <img src="logo.png" alt="Logo Sekolah" class="logo-login">
+            <h2>Login Guru PJOK</h2>
+            <p>UPTD SDN Rawabuntu 03</p>
+            <form id="login-form">
+                <div class="form-group">
+                    <label>Nama Pengguna</label>
+                    <input type="text" id="username" value="Rendi Rahadian" placeholder="Nama">
+                </div>
+                <div class="form-group">
+                    <label>Kata Sandi</label>
+                    <input type="password" id="password" placeholder="Password">
+                </div>
+                <button type="submit" class="btn-primary">Masuk Aplikasi</button>
+            </form>
+            <div class="footer-credit">
+                <p>&copy; 2025 <strong>Rendi Rahadian, S.Pd</strong>. Hak Cipta Dilindungi.</p>
+                <p>Aplikasi Inovasi Pembelajaran PJOK</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="app-page" class="container" style="display: none;">
+        <header class="app-header-container">
+            <div style="display: flex; align-items: center; gap: 15px;">
+                <img src="logo.png" alt="Logo" class="logo-header">
+                <div class="header-titles">
+                    <h1>Absensi Harian PJOK</h1>
+                    <h3 id="welcome-message">Selamat Datang</h3>
+                    <small style="color: #28a745; font-weight: bold;">● Online (Firebase)</small>
+                </div>
+            </div>
+            <button id="logout-btn" class="btn-logout-box">Keluar</button>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab-btn active" onclick="showTab('input-absensi')">Input Absensi</button>
+            <button class="tab-btn" onclick="showTab('rekap-data')">Rekapitulasi</button>
+        </nav>
+
+        <div id="input-absensi" class="tab-content">
+            <div class="card">
+                
+                <div class="date-control-panel">
+                    <div class="control-item">
+                        <label>Tanggal Aktif</label>
+                        <input type="date" id="tanggal-absen" onchange="renderAbsensiMassal()">
+                    </div>
+                    <div class="control-item">
+                        <label>Kelas Terpilih</label>
+                        <input type="text" id="display-kelas" placeholder="Pilih Bawah" readonly>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label style="text-align: center; display: block; margin-bottom: 10px;">SILAHKAN PILIH KELAS:</label>
+                    <div class="kelas-section">
+                        <div class="kelas-grid">
+                            <button type="button" class="btn-kelas" onclick="pilihKelas(this, '1A')">1A</button>
+                            <button type="button" class="btn-kelas" onclick="pilihKelas(this, '1B')">1B</button>
+                            <button type="button" class="btn-kelas" onclick="pilihKelas(this, '1C')">1C</button>
+                            <button type="button" class="btn-kelas" onclick="pilihKelas(this, '1D')">1D</button>
+                        </div>
+                    </div>
+                    <div class="kelas-section">
+                        <div class="kelas-grid">
+                            <button type="button" class="btn-kelas" onclick="pilihKelas(this, '2A')">2A</button>
+                            <button type="button" class="btn-kelas" onclick="pilihKelas(this, '2B')">2B</button>
+                            <button type="button" class="btn-kelas" onclick="pilihKelas(this, '2C')">2C</button>
+                            <button type="button" class="btn-kelas" onclick="pilihKelas(this, '2D')">2D</button>
+                            <button type="button" class="btn-kelas" onclick="pilihKelas(this, '2E')">2E</button>
+                        </div>
+                    </div>
+                    <input type="hidden" id="kelas-siswa">
+                </div>
+
+                <div id="area-scanner" style="display: none; margin-bottom: 20px; text-align: center; background: #eee; padding: 10px; border-radius: 15px;">
+                    <h4 style="margin: 0 0 10px 0;">📸 Scan Kartu Siswa</h4>
+                    <div id="reader" style="width: 100%; max-width: 400px; margin: 0 auto;"></div>
+                    <div id="scan-result" style="margin-top: 10px; font-weight: bold; color: green;"></div>
+                    <button onclick="tutupScanner()" class="btn-danger" style="margin-top: 10px; width: auto;">Tutup Kamera</button>
+                </div>
+
+                <div id="menu-tombol-canggih" style="display: none; gap: 10px; margin-bottom: 20px;">
+                    <button id="btn-buka-scanner" onclick="bukaScanner()" class="btn-primary" style="background: #333; flex: 1; margin-top: 0;">📷 Scan QR</button>
+                    <button onclick="salinLaporanWA()" class="btn-success" style="background: #25D366; flex: 1; margin-top: 0;"> Lapor WA</button>
+                </div>
+
+                <div id="area-absen-massal" style="display: none; margin-top: 20px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                        <h4 style="margin: 0;">Daftar Siswa <span id="judul-kelas-tabel"></span></h4>
+                    </div>
+
+                    <div id="loading-text" style="text-align: center; display: none; padding: 20px;">⏳ Sedang memuat data...</div>
+
+                    <table border="1" id="tabel-massal">
+                        <thead>
+                            <tr>
+                                <th style="width: 50%;">Nama Siswa</th>
+                                <th style="width: 50%;">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="body-massal"></tbody>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+
+        <div id="rekap-data" class="tab-content" style="display: none;">
+            <div class="card">
+                <h3>Rekapitulasi Total</h3>
+                <div class="filter-box">
+                    <label>Dari:</label> <input type="date" id="filter-start">
+                    <label>Sampai:</label> <input type="date" id="filter-end">
+                    <label>Kelas:</label>
+                    <select id="filter-kelas">
+                        <option value="">-- SEMUA KELAS --</option>
+                        <option value="1A">1A</option><option value="1B">1B</option>
+                        <option value="1C">1C</option><option value="1D">1D</option>
+                        <option value="2A">2A</option><option value="2B">2B</option>
+                        <option value="2C">2C</option><option value="2D">2D</option>
+                        <option value="2E">2E</option>
+                    </select>
+                    <br><br>
+                    <button onclick="filterData()" class="btn-primary">Hitung Total</button>
+                    <button onclick="downloadExcel()" class="btn-success">Unduh Excel</button>
+                </div>
+                
+                <table border="1" id="tabel-rekap" style="margin-top: 15px;">
+                    <thead>
+                        <tr>
+                            <th>Nama</th>
+                            <th>Kls</th>
+                            <th style="background:#d4edda;">H</th>
+                            <th style="background:#fff3cd;">S</th>
+                            <th style="background:#d1ecf1;">I</th>
+                            <th style="background:#f8d7da;">A</th>
+                        </tr>
+                    </thead>
+                    <tbody id="rekap-body"></tbody>
+                    <tfoot id="rekap-foot" style="background: #eee; font-weight: bold;"></tfoot>
+                </table>
+
+                <div style="margin-top: 30px; border-top: 1px dashed #ccc; padding-top: 10px;">
+                    <button onclick="hapusSemuaData()" class="btn-danger">⚠️ Hapus Semua Data</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <audio id="audio-beep" src="https://www.soundjay.com/buttons/beep-01a.mp3"></audio>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
